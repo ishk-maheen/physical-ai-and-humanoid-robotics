@@ -20,54 +20,53 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Docusaurus Documentation**: `docusaurus/docs/`, `docusaurus/src/` in the designated folder
+- **Module Structure**: `docusaurus/docs/module-X/` where X is the module number
+- **Assets**: `docusaurus/static/` for images and other media files
 
-<!-- 
+<!--
   ============================================================================
   IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
-  
+
   The /sp.tasks command MUST replace these with actual tasks based on:
   - User stories from spec.md (with their priorities P1, P2, P3...)
   - Feature requirements from plan.md
   - Entities from data-model.md
   - Endpoints from contracts/
-  
+
   Tasks MUST be organized by user story so each story can be:
   - Implemented independently
   - Tested independently
   - Delivered as an MVP increment
-  
+
   DO NOT keep these sample tasks in the generated tasks.md file.
   ============================================================================
 -->
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Docusaurus project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create docusaurus project structure per implementation plan
+- [ ] T002 Initialize Docusaurus project with required dependencies
+- [ ] T003 [P] Configure documentation linting and formatting tools
+- [ ] T004 Set up module directory structure in docusaurus/docs/
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
+**Purpose**: Core documentation infrastructure that MUST be complete before ANY user story can be implemented
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T005 Configure docusaurus.config.js with proper navigation
+- [ ] T006 [P] Set up sidebar structure for all modules in sidebars.js
+- [ ] T007 [P] Create base chapter templates for all modules
+- [ ] T008 Configure documentation metadata (title, description, etc.)
+- [ ] T009 Set up asset directories for images and other media
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -83,17 +82,17 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Docusaurus build test for module in docusaurus/
+- [ ] T011 [P] [US1] Content validation test for [chapter] in docusaurus/docs/
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Create module-1/chapter-1.md in docusaurus/docs/module-1/
+- [ ] T013 [P] [US1] Create module-1/chapter-2.md in docusaurus/docs/module-1/
+- [ ] T014 [US1] Implement technical content for chapter 1 (depends on T012)
+- [ ] T015 [US1] Implement technical content for chapter 2 (depends on T013)
+- [ ] T016 [US1] Add diagrams and images for user story 1
+- [ ] T017 [US1] Verify technical accuracy of all content
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -107,15 +106,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Docusaurus build test for module in docusaurus/
+- [ ] T019 [P] [US2] Content validation test for [chapter] in docusaurus/docs/
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Create module-2/chapter-1.md in docusaurus/docs/module-2/
+- [ ] T021 [US2] Implement technical content for chapter 1 in docusaurus/docs/module-2/
+- [ ] T022 [US2] Add diagrams and images for user story 2
+- [ ] T023 [US2] Verify technical accuracy of all content
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -129,14 +128,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Docusaurus build test for module in docusaurus/
+- [ ] T025 [P] [US3] Content validation test for [chapter] in docusaurus/docs/
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Create module-3/chapter-1.md in docusaurus/docs/module-3/
+- [ ] T027 [US3] Implement technical content for chapter 1 in docusaurus/docs/module-3/
+- [ ] T028 [US3] Add diagrams and images for user story 3
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -150,12 +149,12 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+- [ ] TXXX [P] Cross-module linking and navigation updates
+- [ ] TXXX Code examples verification and testing
+- [ ] TXXX Style and formatting consistency across all modules
+- [ ] TXXX [P] Additional verification tests in docusaurus/
+- [ ] TXXX Final technical accuracy review
+- [ ] TXXX Run complete docusaurus build and deployment validation
 
 ---
 
@@ -179,9 +178,9 @@ Examples of foundational tasks (adjust based on your project):
 ### Within Each User Story
 
 - Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
+- Module structure before content creation
+- Content creation before verification
+- Technical accuracy verification before integration
 - Story complete before moving to next priority
 
 ### Parallel Opportunities
@@ -190,7 +189,7 @@ Examples of foundational tasks (adjust based on your project):
 - All Foundational tasks marked [P] can run in parallel (within Phase 2)
 - Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
 - All tests for a user story marked [P] can run in parallel
-- Models within a story marked [P] can run in parallel
+- Chapters within a module marked [P] can run in parallel
 - Different user stories can be worked on in parallel by different team members
 
 ---
@@ -199,12 +198,12 @@ Examples of foundational tasks (adjust based on your project):
 
 ```bash
 # Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+Task: "Docusaurus build test for module in docusaurus/"
+Task: "Content validation test for [chapter] in docusaurus/docs/"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch all chapters for User Story 1 together:
+Task: "Create module-1/chapter-1.md in docusaurus/docs/module-1/"
+Task: "Create module-1/chapter-2.md in docusaurus/docs/module-1/"
 ```
 
 ---
@@ -245,7 +244,8 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
-- Verify tests fail before implementing
+- Verify content compiles in Docusaurus before finalizing
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
+- All implementation artifacts must reside in the docusaurus folder
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

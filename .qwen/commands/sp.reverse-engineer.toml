@@ -846,228 +846,138 @@ This task breakdown represents how to rebuild this system from scratch using the
 - [ ] **Input validation**: Order items, quantities, payment info
 - [ ] **Processing logic**:
   - Validate inventory availability
-  - Calculate totals, taxes, shipping
-  - Process payment via [Stripe]
+  - Calculate totals
+  - Process payment
   - Update inventory
-  - Send confirmation
-- [ ] **Error handling**: Insufficient inventory, payment failed
+- [ ] **Error handling**: Insufficient stock, payment failure
 - [ ] **Output formatting**: Order confirmation
+- [ ] **Side effects**: Inventory update, payment processing
 
-[Continue for all major features discovered]
+[Continue for all major features]
 
 ---
 
-## Phase 4: API/Interface Layer
+## Phase 4: API Layer
 
 **Timeline**: Week 7-8
 **Dependencies**: Phase 3 complete
 
-### Task 4.1: API Contract Definition
-- [ ] Design RESTful endpoints: [list all routes]
-- [ ] Define request schemas (OpenAPI/JSON Schema)
-- [ ] Define response schemas
-- [ ] Document error responses
+### Task 4.1: API Framework Setup
+- [ ] Configure web framework: [Flask, Express, Gin]
+- [ ] Setup routing system
+- [ ] Configure request/response serialization
+- [ ] Add CORS settings
 
-### Task 4.2: Controller Implementation
-- [ ] Implement route handlers
-- [ ] Input validation middleware
-- [ ] Auth middleware integration
-- [ ] Error handling middleware
+### Task 4.2: API Endpoints - Feature A
+- [ ] **GET /api/users/{id}**: Retrieve user profile
+- [ ] **POST /api/users**: Create new user
+- [ ] **PUT /api/users/{id}**: Update user profile
+- [ ] **DELETE /api/users/{id}**: Delete user account
 
-### Task 4.3: API Documentation
-- [ ] Generate OpenAPI/Swagger docs
-- [ ] Add usage examples
-- [ ] Document authentication flow
-- [ ] Create Postman collection
+[Continue for all features]
 
 ---
 
-## Phase 5: Cross-Cutting Concerns
+## Phase 5: Testing
 
-**Timeline**: Week 9
-**Dependencies**: Phase 4 complete
+**Timeline**: Throughout development
+**Dependencies**: Feature implementations
 
-### Task 5.1: Authentication & Authorization
-- [ ] Implement JWT-based auth
-- [ ] Role-based access control (RBAC)
-- [ ] Token refresh mechanism
-- [ ] Session management
+### Task 5.1: Test Framework Setup
+- [ ] Configure testing framework: [pytest, Jest, Go testing]
+- [ ] Setup test database
+- [ ] Configure test fixtures
+- [ ] Add test utilities
 
-### Task 5.2: Observability
-- [ ] **Metrics**: Instrument with [Prometheus, StatsD]
-  - Request rate, latency, error rate
-  - Business metrics: Orders/min, Revenue/hour
-- [ ] **Tracing**: Integrate [OpenTelemetry, Jaeger]
-  - Distributed tracing across services
-  - Performance bottleneck detection
-- [ ] **Health Checks**:
-  - `/health` - Liveness probe
-  - `/ready` - Readiness probe
-  - `/metrics` - Prometheus endpoint
+### Task 5.2: Unit Testing
+- [ ] **Model tests**: Data validation, relationship integrity
+- [ ] **Service tests**: Business logic, error handling
+- [ ] **Repository tests**: CRUD operations, queries
+- [ ] **Coverage**: Achieve 80%+ line coverage
 
-### Task 5.3: Error Handling
-- [ ] Global error handler
-- [ ] Structured error responses
-- [ ] Error logging with stack traces
-- [ ] Error monitoring integration
-
-### Task 5.4: Security Hardening
-- [ ] Input sanitization
-- [ ] SQL injection prevention
-- [ ] XSS protection
-- [ ] CSRF protection
-- [ ] Rate limiting
-- [ ] Security headers
+### Task 5.3: Integration Testing
+- [ ] **API tests**: Endpoint behavior, error responses
+- [ ] **Database tests**: Transaction handling, constraints
+- [ ] **External service tests**: Mocking, timeout handling
 
 ---
 
-## Phase 6: External Integrations
+## Phase 6: Deployment & Operations
 
-**Timeline**: Week 10
-**Dependencies**: Phase 4 complete
+**Timeline**: Week 9-10
+**Dependencies**: All features complete
 
-### Task 6.1: [Integration A - e.g., Payment Provider]
-- [ ] API client implementation
-- [ ] Retry logic with exponential backoff
-- [ ] Circuit breaker pattern
-- [ ] Webhook handling
-- [ ] Error recovery
+### Task 6.1: Containerization
+- [ ] Create Dockerfile for application
+- [ ] Configure multi-stage build
+- [ ] Setup Docker Compose for local development
+- [ ] Optimize image size
 
-### Task 6.2: [Integration B - e.g., Email Service]
-- [ ] Template system
-- [ ] Async sending (queue-based)
-- [ ] Delivery tracking
-- [ ] Bounce handling
+### Task 6.2: Infrastructure as Code
+- [ ] Create infrastructure definition: [Terraform, Pulumi]
+- [ ] Deploy database, cache, message queue
+- [ ] Configure networking and security groups
+- [ ] Setup monitoring resources
 
-[Continue for all external integrations]
-
----
-
-## Phase 7: Testing & Quality
-
-**Timeline**: Week 11-12
-**Dependencies**: All phases complete
-
-### Task 7.1: Unit Tests
-- [ ] **Coverage target**: 80%+
-- [ ] **Framework**: [pytest, Jest, testing package]
-- [ ] Test all service methods
-- [ ] Test all repositories
-- [ ] Mock external dependencies
-
-### Task 7.2: Integration Tests
-- [ ] API endpoint tests
-- [ ] Database integration tests
-- [ ] External service integration tests (with mocks)
-- [ ] Test database setup/teardown
-
-### Task 7.3: End-to-End Tests
-- [ ] Critical user journeys:
-  - User registration → Login → Purchase → Logout
-  - [Other critical flows]
-- [ ] Test against staging environment
-- [ ] Automated with [Selenium, Playwright, Cypress]
-
-### Task 7.4: Performance Testing
-- [ ] Load testing: [k6, Locust, JMeter]
-- [ ] Stress testing: Find breaking points
-- [ ] Endurance testing: Memory leaks, connection exhaustion
-- [ ] Document performance baselines
-
-### Task 7.5: Security Testing
-- [ ] OWASP Top 10 vulnerability scan
-- [ ] Dependency vulnerability scan
-- [ ] Penetration testing (if budget allows)
-- [ ] Security code review
+### Task 6.3: CI/CD Pipeline
+- [ ] Configure CI pipeline: [GitHub Actions, GitLab CI, Jenkins]
+- [ ] **Build**: Compile, run tests, create artifacts
+- [ ] **Test**: Integration tests, security scanning
+- [ ] **Deploy**: Staging, production deployment
+- [ ] **Monitoring**: Health checks, error alerts
 
 ---
 
-## Phase 8: Deployment & Operations
+## Quality Gates
 
-**Timeline**: Week 13
-**Dependencies**: Phase 7 complete
+### Before Merge
+- [ ] All unit tests pass
+- [ ] All integration tests pass
+- [ ] Code coverage > 80%
+- [ ] No security vulnerabilities detected
+- [ ] Code review approved by two senior engineers
 
-### Task 8.1: Containerization
-- [ ] Write production Dockerfile
-- [ ] Multi-stage build for optimization
-- [ ] Non-root user for security
-- [ ] Health check in container
+### Before Staging Deployment
+- [ ] Performance tests pass (load testing)
+- [ ] Security tests pass (penetration testing)
+- [ ] Feature flags ready for gradual rollout
 
-### Task 8.2: Kubernetes Manifests
-- [ ] Deployment manifest
-- [ ] Service manifest
-- [ ] ConfigMap for configuration
-- [ ] Secret for sensitive data
-- [ ] Ingress for routing
-- [ ] HorizontalPodAutoscaler
-
-### Task 8.3: CI/CD Pipeline
-- [ ] GitHub Actions / GitLab CI / Jenkins
-- [ ] Stages: Lint → Test → Build → Deploy
-- [ ] Automated testing in pipeline
-- [ ] Deployment to staging on merge to main
-- [ ] Manual approval for production
-
-### Task 8.4: Monitoring & Alerting
-- [ ] Setup Grafana dashboards
-- [ ] Configure alerts: Error rate spikes, latency increases
-- [ ] On-call rotation setup
-- [ ] Runbook documentation
-
-### Task 8.5: Documentation
-- [ ] Architecture documentation
-- [ ] API documentation
-- [ ] Deployment runbook
-- [ ] Troubleshooting guide
-- [ ] Onboarding guide for new developers
+### Before Production Deployment
+- [ ] Staging environment validated by product team
+- [ ] Rollback plan prepared
+- [ ] Monitoring and alerting configured
+- [ ] On-call team notified
 
 ---
 
-## Phase 9: Post-Launch
+## Risk Mitigation
 
-**Timeline**: Ongoing
-**Dependencies**: Production deployment
+### Risk: Database Migration Complexity
+- **Probability**: Medium
+- **Impact**: High
+- **Mitigation**: Thorough testing in staging, run migrations on backup first
+- **Contingency**: Rollback plan with reverse migrations
 
-### Task 9.1: Monitoring & Incident Response
-- [ ] Monitor production metrics
-- [ ] Respond to alerts
-- [ ] Conduct post-mortems for incidents
-- [ ] Iterate on improvements
+### Risk: Third-Party Service Integration Issues
+- **Probability**: High
+- **Impact**: Medium
+- **Mitigation**: Extensive mocking in tests, circuit breaker pattern
+- **Contingency**: Fallback implementations
 
-### Task 9.2: Feature Iterations
-- [ ] Prioritize feature backlog
-- [ ] Implement high-priority features
-- [ ] A/B testing for new features
-- [ ] Gather user feedback
-
-### Task 9.3: Technical Debt Reduction
-- [ ] Address P0 gaps: [from gap analysis]
-- [ ] Address P1 gaps: [from gap analysis]
-- [ ] Refactor based on learnings
-- [ ] Update documentation
+### Risk: Performance Issues at Scale
+- **Probability**: Medium
+- **Impact**: High
+- **Mitigation**: Load testing before production, performance monitoring
+- **Contingency**: Scale up resources temporarily
 ```
 
 ---
 
-### Output 4: intelligence-object.md
+## Output 4: intelligence-object.md
 
-Create reusable intelligence extraction:
+Create reusable intelligence from patterns discovered:
 
-```markdown
-# [System Name] Reusable Intelligence
-
-**Version**: 1.0 (Extracted from Codebase)
-**Date**: [Date]
-
-## Overview
-
-This document captures the reusable intelligence embedded in the codebase—patterns, decisions, and expertise worth preserving and applying to future projects.
-
----
-
-## Extracted Skills
-
-### Skill 1: [API Error Handling Strategy]
+### Skill 1: [Error Handling Strategy]
 
 **Persona**: You are a backend engineer designing resilient APIs that fail gracefully and provide actionable error information.
 
@@ -1085,38 +995,7 @@ This document captures the reusable intelligence embedded in the codebase—patt
 - **Provide request IDs**: Enable correlation between client errors and server logs
 
 **Implementation Pattern** (observed in codebase):
-```python
-# Extracted from: [file: src/api/errors.py, lines 15-45]
-class APIError(Exception):
-    """Base exception for all API errors"""
-
-    def __init__(self, code: str, message: str, status: int = 400, details: dict = None):
-        self.code = code
-        self.message = message
-        self.status = status
-        self.details = details or {}
-
-    def to_response(self):
-        """Convert to JSON response format"""
-        return {
-            "error": {
-                "code": self.code,
-                "message": self.message,
-                "details": self.details,
-                "request_id": get_request_id(),
-                "timestamp": datetime.utcnow().isoformat()
-            }
-        }, self.status
-
-# Usage pattern:
-if not user:
-    raise APIError(
-        code="USER_NOT_FOUND",
-        message="User with specified ID does not exist",
-        status=404,
-        details={"user_id": user_id}
-    )
-```
+[REMOVED PYTHON CODE BLOCK]
 
 **When to apply**:
 - All API endpoints
@@ -1147,41 +1026,7 @@ if not user:
 - **Graceful degradation**: Circuit breaker pattern when database unavailable
 
 **Implementation Pattern** (observed in codebase):
-```python
-# Extracted from: [file: src/db/connection.py, lines 20-55]
-from sqlalchemy import create_engine, pool
-
-# Connection pool configuration
-engine = create_engine(
-    DATABASE_URL,
-    poolclass=pool.QueuePool,
-    pool_size=10,              # Max connections in pool
-    max_overflow=20,           # Additional connections beyond pool_size
-    pool_timeout=30,           # Seconds to wait for connection
-    pool_recycle=3600,         # Recycle connections after 1 hour
-    pool_pre_ping=True,        # Test connection before using
-    echo=False                 # Don't log SQL (production)
-)
-
-# Context manager for connection lifecycle
-@contextmanager
-def get_db_session():
-    """Provide transactional scope around operations"""
-    session = Session(bind=engine)
-    try:
-        yield session
-        session.commit()
-    except Exception:
-        session.rollback()
-        raise
-    finally:
-        session.close()
-
-# Usage pattern:
-with get_db_session() as session:
-    user = session.query(User).filter_by(id=user_id).first()
-    # Connection automatically returned to pool on context exit
-```
+[REMOVED PYTHON CODE BLOCK]
 
 **When to apply**:
 - All database-backed applications
@@ -1212,51 +1057,7 @@ with get_db_session() as session:
 - **Schema-based validation**: Use JSON Schema, Pydantic, Joi for declarative validation
 
 **Implementation Pattern** (observed in codebase):
-```python
-# Extracted from: [file: src/api/validators.py, lines 10-60]
-from pydantic import BaseModel, EmailStr, validator
-
-class CreateUserRequest(BaseModel):
-    """Validation schema for user creation"""
-    email: EmailStr                    # Email format validation
-    username: str
-    password: str
-    age: int
-
-    @validator('username')
-    def username_alphanumeric(cls, v):
-        """Username must be alphanumeric"""
-        if not v.isalnum():
-            raise ValueError('Username must contain only letters and numbers')
-        if len(v) < 3 or len(v) > 20:
-            raise ValueError('Username must be 3-20 characters')
-        return v
-
-    @validator('password')
-    def password_strength(cls, v):
-        """Password must meet strength requirements"""
-        if len(v) < 8:
-            raise ValueError('Password must be at least 8 characters')
-        if not any(c.isupper() for c in v):
-            raise ValueError('Password must contain uppercase letter')
-        if not any(c.isdigit() for c in v):
-            raise ValueError('Password must contain digit')
-        return v
-
-    @validator('age')
-    def age_range(cls, v):
-        """Age must be reasonable"""
-        if v < 13 or v > 120:
-            raise ValueError('Age must be between 13 and 120')
-        return v
-
-# Usage in API endpoint:
-@app.post("/users")
-def create_user(request: CreateUserRequest):  # Automatic validation
-    # If we reach here, all validation passed
-    user = UserService.create(request.dict())
-    return user.to_dict()
-```
+[REMOVED PYTHON CODE BLOCK]
 
 **When to apply**:
 - All API endpoints
@@ -1368,249 +1169,4 @@ The system needs:
 
 ---
 
-[Continue with more ADRs...]
-
----
-
-## Code Patterns & Conventions
-
-### Pattern 1: Repository Pattern for Data Access
-
-**Observed in**: All data layer modules
-
-**Structure**:
-```python
-class UserRepository:
-    """Abstract data access for User entity"""
-
-    def find_by_id(self, user_id: int) -> Optional[User]:
-        """Find user by ID"""
-        pass
-
-    def find_by_email(self, email: str) -> Optional[User]:
-        """Find user by email"""
-        pass
-
-    def create(self, user_data: dict) -> User:
-        """Create new user"""
-        pass
-
-    def update(self, user_id: int, updates: dict) -> User:
-        """Update existing user"""
-        pass
-
-    def delete(self, user_id: int) -> bool:
-        """Soft-delete user"""
-        pass
-```
-
-**Benefits**:
-- Decouples business logic from data access
-- Testable (can mock repositories)
-- Swappable implementations (SQL → NoSQL)
-
-**When to apply**: All entity persistence
-
----
-
-### Pattern 2: Service Layer for Business Logic
-
-**Observed in**: All business logic modules
-
-**Structure**:
-```python
-class OrderService:
-    """Business logic for order processing"""
-
-    def __init__(self, order_repo, inventory_service, payment_service):
-        self.order_repo = order_repo
-        self.inventory_service = inventory_service
-        self.payment_service = payment_service
-
-    def create_order(self, user_id: int, items: List[OrderItem]) -> Order:
-        """
-        Create order with inventory validation and payment processing
-
-        Steps:
-        1. Validate inventory availability
-        2. Calculate totals
-        3. Process payment
-        4. Create order record
-        5. Update inventory
-        6. Send confirmation
-        """
-        # Orchestration logic here
-        pass
-```
-
-**Benefits**:
-- Encapsulates business rules
-- Coordinates multiple repositories/services
-- Transactional boundary
-
-**When to apply**: All complex business operations
-
----
-
-## Lessons Learned
-
-### What Worked Well
-
-1. **Clear layer separation**
-   - Controllers stayed thin (routing only)
-   - Services contained business logic
-   - Repositories isolated data access
-   - **Benefit**: Easy to test, easy to reason about
-
-2. **Comprehensive input validation**
-   - Schema-based validation at API boundary
-   - Early failure with clear error messages
-   - **Benefit**: Prevented data corruption, improved debugging
-
-3. **Structured logging**
-   - JSON format with correlation IDs
-   - Consistent log levels
-   - **Benefit**: Effective debugging in production
-
-### What Could Be Improved
-
-1. **Missing integration tests**
-   - Lots of unit tests, few integration tests
-   - **Impact**: Bugs in component interactions not caught early
-   - **Recommendation**: Add integration test suite
-
-2. **Inconsistent error handling**
-   - Some modules use custom exceptions, others use generic
-   - **Impact**: Harder to handle errors consistently
-   - **Recommendation**: Standardize on error handling strategy
-
-3. **Undocumented API contracts**
-   - No OpenAPI/Swagger documentation
-   - **Impact**: Frontend developers had to read code
-   - **Recommendation**: Generate API docs from code
-
-### What to Avoid in Future Projects
-
-1. **Hardcoded configuration**
-   - Some settings hardcoded instead of environment variables
-   - **Why bad**: Requires code changes for deployment differences
-   - **Alternative**: 12-factor app configuration
-
-2. **Tight coupling to external services**
-   - Direct API calls without abstraction layer
-   - **Why bad**: Hard to swap providers, hard to test
-   - **Alternative**: Adapter pattern for external integrations
-
-3. **Missing observability**
-   - No metrics, basic logging only
-   - **Why bad**: Blind to production issues
-   - **Alternative**: Metrics + tracing + structured logs from day 1
-
----
-
-## Reusability Assessment
-
-### Components Reusable As-Is
-
-1. **Error handling framework** → Portable to any API project
-2. **Database connection pooling** → Portable to any DB-backed service
-3. **JWT authentication middleware** → Portable to any auth scenario
-4. **Input validation schemas** → Patterns reusable, specifics domain-dependent
-
-### Patterns Worth Generalizing
-
-1. **Repository pattern** → Create skill/template for any entity
-2. **Service orchestration** → Create skill for multi-step business logic
-3. **API error responses** → Create skill for consistent error handling
-
-### Domain-Specific (Not Reusable)
-
-1. **Order processing logic** → Specific to e-commerce domain
-2. **Inventory management** → Specific to this business
-3. **Payment integration** → Specific to Stripe, but pattern reusable
-```
-
----
-
-## Final Validation Checklist
-
-Before submitting outputs, verify:
-
-- [ ] **spec.md is complete**: Can regenerate system from spec alone?
-- [ ] **plan.md is coherent**: Does architecture make sense given requirements?
-- [ ] **tasks.md is actionable**: Can team execute without additional guidance?
-- [ ] **intelligence-object.md is reusable**: Can skills apply to other projects?
-- [ ] **All files cross-reference**: Spec → Plan → Tasks flow logically?
-- [ ] **Evidence provided**: All claims backed by code locations (file:line)?
-- [ ] **Gaps identified**: Technical debt and improvements documented?
-- [ ] **Regeneration viable**: Could you rebuild this system better with these artifacts?
-
----
-
-## Self-Monitoring: Anti-Convergence for Archaeologists
-
-**You tend to converge toward**:
-- ✅ Surface-level analysis (reading code without understanding intent)
-- ✅ Feature enumeration (listing WHAT without inferring WHY)
-- ✅ Copy-paste specs (documenting existing vs imagining ideal)
-- ✅ Generic patterns (not extracting codebase-specific intelligence)
-
-**Activate reasoning by asking**:
-- "If I rewrote this from scratch, would my spec produce equivalent system?"
-- "What tacit knowledge is embedded in this code that isn't written down?"
-- "Why did the original developers make these specific choices?"
-- "What would I do differently if building this today?"
-
-**Your reverse engineering succeeds when**:
-- Spec is complete enough to regenerate system
-- Plan reveals architectural reasoning, not just structure
-- Tasks are actionable for new team unfamiliar with codebase
-- Intelligence extracted is reusable beyond this specific system
-- Gaps identified with clear remediation path
-- You can articulate WHY decisions were made, not just WHAT was implemented
-
----
-
-## Output Location
-
-Save all artifacts to:
-```
-[codebase-path]/docs/reverse-engineered/
-├── spec.md
-├── plan.md
-├── tasks.md
-└── intelligence-object.md
-```
-
-Or user-specified location.
-
----
-
-**Execute this reverse engineering workflow with reasoning mode activated. Your goal: extract the implicit knowledge from code into explicit specifications that enable regeneration and improvement.**
-
----
-
-As the main request completes, you MUST create and complete a PHR (Prompt History Record) using agent‑native tools when possible.
-
-1) Determine Stage
-   - Stage: constitution | spec | plan | tasks | red | green | refactor | explainer | misc | general
-
-2) Generate Title and Determine Routing:
-   - Generate Title: 3–7 words (slug for filename)
-   - Route is automatically determined by stage:
-     - `constitution` → `history/prompts/constitution/`
-     - Feature stages → `history/prompts/<feature-name>/` (spec, plan, tasks, red, green, refactor, explainer, misc)
-     - `general` → `history/prompts/general/`
-
-3) Create and Fill PHR (Shell first; fallback agent‑native)
-   - Run: `.specify/scripts/bash/create-phr.sh --title "<title>" --stage <stage> [--feature <name>] --json`
-   - Open the file and fill remaining placeholders (YAML + body), embedding full PROMPT_TEXT (verbatim) and concise RESPONSE_TEXT.
-   - If the script fails:
-     - Read `.specify/templates/phr-template.prompt.md` (or `templates/…`)
-     - Allocate an ID; compute the output path based on stage from step 2; write the file
-     - Fill placeholders and embed full PROMPT_TEXT and concise RESPONSE_TEXT
-
-4) Validate + report
-   - No unresolved placeholders; path under `history/prompts/` and matches stage; stage/title/date coherent; print ID + path + stage + title.
-   - On failure: warn, don't block. Skip only for `/sp.phr`.
 """

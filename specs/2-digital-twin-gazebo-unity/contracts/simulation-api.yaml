@@ -1,0 +1,160 @@
+# API Contract for Simulation Environment Manager
+
+## Overview
+This API contract defines the interfaces for a simulation environment management system that would facilitate the connection between ROS 2 and simulation environments like Gazebo and Unity.
+
+## Base URL
+`https://simulation-env-manager.example.com/api/v1`
+
+## Authentication
+All endpoints require authentication using Bearer tokens obtained via the `/auth/token` endpoint.
+
+## Endpoints
+
+### POST /environments/{env_id}/spawn_robot
+Spawn a robot model into the specified simulation environment.
+
+#### Parameters
+- `env_id` (path): The ID of the simulation environment
+
+#### Request Body
+```json
+{
+  "robot_model": "string",
+  "model_file_path": "string",
+  "initial_pose": {
+    "position": {
+      "x": "number",
+      "y": "number", 
+      "z": "number"
+    },
+    "orientation": {
+      "x": "number",
+      "y": "number",
+      "z": "number", 
+      "w": "number"
+    }
+  },
+  "robot_namespace": "string",
+  "simulation_config": {
+    "physics_engine": "string",
+    "real_time_update_rate": "number",
+    "max_step_size": "number"
+  }
+}
+```
+
+#### Response 200
+```json
+{
+  "spawn_id": "string",
+  "status": "success | error",
+  "message": "string",
+  "robot_name": "string",
+  "timestamp": "datetime"
+}
+```
+
+### GET /environments/{env_id}/robots
+Get a list of robots currently spawned in the environment.
+
+#### Response 200
+```json
+{
+  "robots": [
+    {
+      "name": "string",
+      "model": "string",
+      "namespace": "string",
+      "spawn_time": "datetime",
+      "current_pose": {
+        "position": {
+          "x": "number",
+          "y": "number", 
+          "z": "number"
+        },
+        "orientation": {
+          "x": "number",
+          "y": "number",
+          "z": "number", 
+          "w": "number"
+        }
+      }
+    }
+  ]
+}
+```
+
+### POST /environments/{env_id}/worlds
+Load a world file into the simulation environment.
+
+#### Parameters
+- `env_id` (path): The ID of the simulation environment
+
+#### Request Body
+```json
+{
+  "world_file_path": "string",
+  "world_name": "string",
+  "configuration": {
+    "gravity": {
+      "x": "number",
+      "y": "number", 
+      "z": "number"
+    },
+    "physics_engine": "string",
+    "real_time_factor": "number"
+  }
+}
+```
+
+#### Response 200
+```json
+{
+  "world_load_id": "string",
+  "status": "success | error", 
+  "message": "string",
+  "timestamp": "datetime"
+}
+```
+
+### PUT /environments/{env_id}/robot/{robot_name}/control
+Send control commands to a specific robot in the simulation.
+
+#### Parameters
+- `env_id` (path): The ID of the simulation environment
+- `robot_name` (path): The name of the robot to control
+
+#### Request Body
+```json
+{
+  "command_type": "velocity | position | torque",
+  "targets": {
+    "joint1": "number",
+    "joint2": "number"
+  },
+  "duration": "number"
+}
+```
+
+#### Response 200
+```json
+{
+  "command_id": "string",
+  "status": "success | error",
+  "message": "string", 
+  "timestamp": "datetime"
+}
+```
+
+## Error Responses
+All error responses follow this format:
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": "object"
+  }
+}
+```

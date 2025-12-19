@@ -3,7 +3,7 @@
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This template is filled in by the `/sp.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
+**Note**: This template is filled in by the `/sp.plan` command. See `.qwen/commands/plan.md` for the execution workflow.
 
 ## Summary
 
@@ -17,21 +17,26 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
+**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
 **Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+**Project Type**: [single/web/mobile - determines source structure]
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+*GATE: Must pass before proceeding. Ensures compliance with project constitution.*
 
-[Gates determined based on constitution file]
+**Compliance Verification**:
+- [ ] Four-Step Sequential Workflow: Following Specification → Plan → Tasks → Implementation sequence
+- [ ] Technical Accuracy & Educational Value: Maintaining high technical standards
+- [ ] Modularity & Component Independence: Ensuring proper separation of concerns
+- [ ] Integration Between Digital and Physical Systems: Addressing real-world implementations
+- [ ] Standardized Implementation Location: All artifacts within designated folder structure
 
 ## Project Structure
 
@@ -39,12 +44,10 @@
 
 ```text
 specs/[###-feature]/
+├── spec.md              # Feature specification (/sp.specify command output)
 ├── plan.md              # This file (/sp.plan command output)
-├── research.md          # Phase 0 output (/sp.plan command)
-├── data-model.md        # Phase 1 output (/sp.plan command)
-├── quickstart.md        # Phase 1 output (/sp.plan command)
-├── contracts/           # Phase 1 output (/sp.plan command)
-└── tasks.md             # Phase 2 output (/sp.tasks command - NOT created by /sp.plan)
+├── tasks.md             # Implementation tasks (/sp.tasks command output)
+└── implementation/      # Implementation phase deliverables (/sp.implement command output)
 ```
 
 ### Source Code (repository root)
@@ -56,39 +59,34 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
+# Docusaurus documentation structure (for Physical AI & Humanoid Robotics project)
+docusaurus/
+├── docs/
+│   ├── module-1/
+│   │   ├── chapter-1.md
+│   │   ├── chapter-2.md
+│   │   └── ...
+│   ├── module-2/
+│   │   ├── chapter-1.md
+│   │   ├── chapter-2.md
+│   │   └── ...
+│   ├── module-3/
+│   │   ├── chapter-1.md
+│   │   ├── chapter-2.md
+│   │   └── ...
+│   └── module-4/
+│       ├── chapter-1.md
+│       ├── chapter-2.md
+│       └── ...
 ├── src/
 │   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+│   └── pages/
+├── static/
+├── babel.config.js
+├── docusaurus.config.js
+├── package.json
+├── sidebars.js
+└── README.md
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

@@ -1,0 +1,206 @@
+# VLA Model Inference API Contract
+
+## Overview
+API for interfacing with Vision-Language-Action (VLA) models that can process visual and linguistic inputs to generate robotic actions.
+
+## Base URL
+`https://vla-model-service.example.com/api/v1`
+
+## Authentication
+All endpoints require authentication using Bearer tokens obtained via the `/auth/token` endpoint.
+
+## Endpoints
+
+### POST /inference/vla
+Process visual and linguistic inputs through a VLA model to generate robotic actions.
+
+#### Request Body
+```json
+{
+  "model_id": "string",
+  "visual_input": {
+    "type": "image/jpeg",
+    "encoding": "base64",
+    "data": "base64_encoded_image_data"
+  },
+  "linguistic_input": {
+    "command": "string",
+    "context": "string"
+  },
+  "robot_config": {
+    "robot_type": "string",
+    "joint_limits": {},
+    "end_effector": "string"
+  },
+  "inference_config": {
+    "temperature": "float",
+    "top_k": "integer",
+    "max_new_tokens": "integer"
+  }
+}
+```
+
+#### Response 200
+```json
+{
+  "inference_id": "string",
+  "timestamp": "datetime",
+  "actions": [
+    {
+      "type": "joint_velocity | cartesian_velocity | motor_command",
+      "values": [float],
+      "joint_names": ["string"],
+      "execution_duration": "float"
+    }
+  ],
+  "confidence": "float",
+  "processing_time_ms": "integer",
+  "model_used": "string",
+  "version": "string"
+}
+```
+
+### POST /perception/fused
+Perform fused perception combining visual analysis with linguistic context.
+
+#### Request Body
+```json
+{
+  "visual_data": {
+    "type": "image/jpeg",
+    "encoding": "base64",
+    "data": "base64_encoded_image_data"
+  },
+  "linguistic_context": {
+    "command": "string",
+    "focus_objects": ["string"]
+  }
+}
+```
+
+#### Response 200
+```json
+{
+  "perception_id": "string",
+  "timestamp": "datetime",
+  "detected_objects": [
+    {
+      "name": "string",
+      "bbox_2d": {
+        "x": "float",
+        "y": "float",
+        "width": "float", 
+        "height": "float"
+      },
+      "bbox_3d": {
+        "center": {"x": "float", "y": "float", "z": "float"},
+        "size": {"width": "float", "height": "float", "depth": "float"},
+        "rotation": {"roll": "float", "pitch": "float", "yaw": "float"}
+      },
+      "confidence": "float",
+      "relevance_to_command": "float"
+    }
+  ],
+  "scene_description": "string",
+  "processing_time_ms": "integer"
+}
+```
+
+### GET /models/list
+Retrieve available VLA models with their specifications.
+
+#### Response 200
+```json
+{
+  "models": [
+    {
+      "id": "string",
+      "name": "string",
+      "description": "string",
+      "architecture": "string",
+      "parameter_count": "integer",
+      "modalities": ["string"],
+      "supported_robots": ["string"],
+      "last_updated": "datetime",
+      "performance_metrics": {
+        "inference_time_ms": "float",
+        "accuracy": "float"
+      }
+    }
+  ]
+}
+```
+
+### POST /integration/physical-ai-stack
+Endpoint to test integration of the full Physical AI stack (Modules 1-4).
+
+#### Request Body
+```json
+{
+  "task_description": "string",
+  "environment_context": {
+    "map": "string",
+    "objects": [{"name": "string", "pose": {}}],
+    "constraints": ["string"]
+  },
+  "robot_capabilities": {
+    "manipulation": "boolean",
+    "navigation": "boolean",
+    "perception": "boolean",
+    "available_sensors": ["string"]
+  },
+  "execution_preferences": {
+    "optimization_goal": "speed | safety | energy_efficiency",
+    "fallback_behavior": "string"
+  }
+}
+```
+
+#### Response 200
+```json
+{
+  "integration_id": "string",
+  "timestamp": "datetime",
+  "execution_plan": {
+    "steps": [
+      {
+        "step_id": "string", 
+        "description": "string",
+        "required_module": "module1 | module2 | module3 | module4",
+        "estimated_time": "float",
+        "confidence": "float"
+      }
+    ],
+    "dependencies": [],
+    "resource_requirements": {
+      "compute": "string",
+      "memory": "string",
+      "network_bandwidth": "string"
+    }
+  },
+  "estimated_completion_time": "float",
+  "risk_assessment": {
+    "failure_probability": "float",
+    "mitigation_strategies": ["string"]
+  }
+}
+```
+
+## Error Responses
+All error responses follow this format:
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  }
+}
+```
+
+## Common Error Codes
+- `INVALID_INPUT_FORMAT`: Provided input data is malformed
+- `INSUFFICIENT_COMPUTE`: Requested model cannot run on available hardware
+- `MODEL_UNAVAILABLE`: Requested model is not currently available
+- `PERCEPTION_ERROR`: Could not process visual or linguistic inputs effectively
+- `ACTION_PLANNING_FAILED`: VLA model could not generate executable robot actions

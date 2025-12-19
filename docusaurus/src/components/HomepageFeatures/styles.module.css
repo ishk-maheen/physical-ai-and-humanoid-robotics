@@ -1,0 +1,13 @@
+.features {
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  width: 100%;
+}
+
+.featureImg {
+  height: 200px;
+  width: 200px;
+  border-radius: 50%; /* Isse image circle ban jayegi */
+  object-fit: cover;
+}

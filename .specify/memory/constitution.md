@@ -1,55 +1,55 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A → 1.0.0
+Added sections: All principles and governance sections
+Removed sections: None
+Modified principles: N/A (new constitution)
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated
+- .specify/templates/tasks-template.md ✅ updated
+- .specify/templates/commands/*.md ⚠ pending manual review
+Runtime docs: README.md ⚠ pending manual review if exists
+Follow-up TODOs: None
+-->
+
+# Physical AI & Humanoid Robotics Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Four-Step Sequential Workflow (NON-NEGOTIABLE)
+All development must follow the prescribed 4-step process in strict sequence: Specification → Plan → Tasks → Implementation. No step may be skipped or performed out of order. Each step must be completed and validated before advancing to the next. This ensures comprehensive coverage and reduces costly revisions later in the development cycle.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Docusaurus-First Documentation
+Every module and component begins as structured documentation within the Docusaurus framework. All content must be authored with Docusaurus compatibility in mind, utilizing its features for optimal presentation and navigation. The documentation serves as both specification and implementation guide, ensuring clarity and maintainability.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Technical Accuracy & Educational Value
+Content must maintain the highest level of technical precision, validated against current industry standards and best practices. Every explanation should provide educational value, bridging the gap between theoretical AI concepts and practical robotics implementations. Sources and references must be verified and citable.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Modularity & Component Independence
+Each module (Robotic Nervous System, Digital Twin, AI-Robot Brain, Vision-Language-Action) must be developed as a cohesive, self-contained unit. Components within modules should be independently testable and reusable where appropriate. Clear interfaces between modules ensure easy maintenance and future expansion.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Integration Between Digital and Physical Systems
+Emphasis on connecting digital AI algorithms with physical robotic platforms. Content must address real-world implementation challenges, including sensor data processing, motor control, and environmental interaction. Bridging simulation environments with real hardware implementations is essential.
 
-### [PRINCIPLE_6_NAME]
+### VI. Standardized Implementation Location
+All implementation artifacts must reside within the designated "docusaurus" folder. No project files, documentation, or code should exist outside this designated directory. This ensures clean separation and portability of the project deliverables.
 
+## Development Standards
 
-[PRINCIPLE__DESCRIPTION]
+The project encompasses four key modules:
+1. Module 1: The Robotic Nervous System (ROS 2)
+2. Module 2: The Digital Twin (Gazebo & Unity)
+3. Module 3: The AI-Robot Brain (NVIDIA Isaac™)
+4. Module 4: Vision-Language-Action (VLA) & Capstone Project
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Each module contains 4-5 chapters with specific learning objectives and practical applications. Content must adhere to the sequential 4-step workflow for consistent delivery and quality.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Implementation Requirements
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Development must ensure optimal performance for a Docusaurus-based documentation site with interactive elements. All content should be structured to support both static and dynamic delivery mechanisms. Code examples and demonstrations must be tested and verified before inclusion.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution serves as the authoritative source for all development activities. All project participants must verify compliance with these principles. Any deviation from the prescribed workflow or standards must be documented with justification. Amendments to this constitution require explicit approval and migration plan for existing work.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-18 | **Last Amended**: 2025-12-18

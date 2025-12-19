@@ -1,0 +1,90 @@
+# API Contract for ROS 2 Exercise Submission System
+
+## Overview
+This API contract defines the interfaces for an exercise checking system that would validate student completion of ROS 2 exercises in Module 1.
+
+## Base URL
+`https://ros2-module1-exercises.example.com/api/v1`
+
+## Authentication
+All endpoints require authentication using Bearer tokens obtained via the `/auth/token` endpoint.
+
+## Endpoints
+
+### POST /exercises/{exercise_id}/submit
+Submit a completed exercise for validation.
+
+#### Parameters
+- `exercise_id` (path): The ID of the exercise to submit
+
+#### Request Body
+```json
+{
+  "student_id": "string",
+  "solution_code": "string",
+  "exercise_metadata": {
+    "node_name": "string",
+    "topic_subscribed_to": "string",
+    "expected_behavior": "string"
+  }
+}
+```
+
+#### Response 200
+```json
+{
+  "submission_id": "string",
+  "status": "pending | accepted | rejected",
+  "feedback": "string",
+  "timestamp": "datetime"
+}
+```
+
+### GET /exercises/{exercise_id}/status/{submission_id}
+Check the status of a submitted exercise.
+
+#### Response 200
+```json
+{
+  "submission_id": "string",
+  "status": "pending | accepted | rejected",
+  "feedback": "string",
+  "validation_details": {
+    "code_check": "pass | fail",
+    "behavior_check": "pass | fail",
+    "performance_check": "pass | fail"
+  },
+  "timestamp": "datetime"
+}
+```
+
+### GET /exercises
+Get a list of available exercises for Module 1.
+
+#### Response 200
+```json
+{
+  "exercises": [
+    {
+      "id": "string",
+      "title": "string",
+      "description": "string",
+      "difficulty": "beginner | intermediate | advanced",
+      "estimated_time_minutes": "integer",
+      "prerequisites": ["string"]
+    }
+  ]
+}
+```
+
+## Error Responses
+All error responses follow this format:
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": "object"
+  }
+}
+```
