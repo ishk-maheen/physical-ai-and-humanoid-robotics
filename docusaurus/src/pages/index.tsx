@@ -29,7 +29,7 @@ function HomepageHeader() {
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"
-            to="/docs/module1/chapter1">
+            to="/docs/module-1/chapter-1">
             Start Learning Now
           </Link>
         </div>
