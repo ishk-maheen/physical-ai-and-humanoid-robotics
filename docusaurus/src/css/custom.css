@@ -136,3 +136,79 @@
   display: block;
 }
 
+/* ============================================================
+   MOBILE RESPONSIVE FIXES (Screens smaller than 996px)
+   ============================================================ */
+
+ @media (max-width: 996px) {
+  /* 1. Hero Image Scaling: Prevent cutting off and add breathing room */
+  .hero img {
+    max-width: 90% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    display: block !important;
+    border-radius: 12px;
+  }
+
+  /* 2. Navbar Toggle: Move hamburger menu to the right side */
+  .navbar__inner {
+    display: flex !important;
+  }
+
+  /* Pushing the toggle (hamburger) to the end of the flex container */
+  .navbar__toggle {
+    order: 2 !important;
+    margin-left: auto !important;
+  }
+
+  /* Ensuring the logo stays on the left */
+  .navbar__brand {
+    order: 1 !important;
+    margin-right: auto !important;
+  }
+
+  /* 3. Footer Alignment: Center all links and titles for mobile */
+  .footer__col {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important; /* This centers everything horizontally */
+    justify-content: center !important; /* This centers content along the main axis */
+    text-align: center !important;
+    margin-bottom: 3rem !important; /* Adding more space between sections */
+  }
+
+  /* Centering the list of links within the column */
+  .footer__links {
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important; /* Center items in the cross-axis */
+    text-align: center !important; /* Ensure text alignment */
+  }
+
+  /* Ensuring individual link items are centered */
+  .footer__item {
+    text-align: center !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* Centering the bottom tagline and copyright text */
+  .footer__bottom {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important; /* Center content in the cross-axis */
+  }
+
+  /* Making sure the external link icons don't break the centering */
+  .footer__link-item svg {
+    margin-left: 5px !important;
+    vertical-align: middle !important;
+  }
+}
+
+
